@@ -46,9 +46,7 @@ def display_tickets(tickets):
     for ticket in tickets:
         try:
             seat = f"{ticket['seat'][0]}-{ticket['seat'][1]}"
-
             status = ticket["status"]
-
             if status == "Cancelled":
                 status += " [ĐÃ HỦY]"
 
@@ -130,23 +128,16 @@ def book_ticket(tickets):
 
 def change_seat(tickets):
     print("--- ĐỔI CHỖ NGỒI ---")
-
     ticket_id = input("Nhập mã vé cần đổi chỗ: ").strip()
-
     ticket = find_ticket_by_id(tickets,ticket_id)
-
     if ticket is None:
         print(f"Không tìm thấy vé mang mã {ticket_id}.")
-
         logging.warning(f"Change seat failed - Ticket {ticket_id} not found")
         return
-
     new_row = input("Nhập khu vực ghế mới: ").upper()
-
     while True:
         try:
             new_number = int(input("Nhập số ghế mới: "))
-
             if new_number <= 0:
                 print("Số ghế phải lớn hơn 0. Vui lòng nhập lại.")
                 continue
@@ -155,30 +146,21 @@ def change_seat(tickets):
             print("Số ghế phải là số nguyên. Vui lòng nhập lại.")
 
     ticket["seat"] = (new_row,new_number)
-
     print(f"\nThành công: Đã đổi chỗ vé {ticket_id} sang {new_row}-{new_number}.")
-
     logging.info(f"Seat changed for ticket {ticket_id} to {new_row}-{new_number}")
 
 def cancel_ticket(tickets):
     print("--- HỦY VÉ ---")
-
     ticket_id = input("Nhập mã vé cần hủy: ").strip()
-
     ticket = find_ticket_by_id(tickets,ticket_id)
-
     if ticket is None:
         print(f"Không tìm thấy vé mang mã {ticket_id}.")
-
         logging.warning(f"Cancel ticket failed - Ticket {ticket_id} not found")
         return
-
     if ticket["status"] == "Cancelled":
         print(f"Vé {ticket_id} đã ở trạng thái Cancelled trước đó.")
         return
-
     ticket["status"] = "Cancelled"
-
     print(f"Thành công: Vé {ticket_id} đã được hủy.")
     logging.warning(f"Ticket {ticket_id} has been cancelled.")
 
@@ -200,41 +182,35 @@ def calculate_revenue(tickets):
     try:
         booked_count = 0
         cancelled_count = 0
-
         for ticket in tickets:
-
             if ticket["status"] == "Booked":
                 booked_count += 1
-
             elif ticket["status"] == "Cancelled":
                 cancelled_count += 1
         revenue = calculate_total_revenue(tickets)
-
         print(f"Tổng số vé đã đặt: {booked_count}")
         print(f"Tổng số vé đã hủy: {cancelled_count}")
         print(f"Tổng doanh thu hợp lệ: {revenue}")
-
         logging.info(f"Revenue report generated. Total: {revenue}")
 
     except KeyError as error:
         print("Lỗi: Một vé đang bị thiếu dữ liệu doanh thu.")
-
         logging.error(f"Missing key while calculating revenue: {error}")
 
 if __name__ == "__main__":
 
     while True:
         choice = input("""
-=== HỆ THỐNG QUẢN LÝ VÉ RIKKEI ESPORTS ===
-1. Xem danh sách vé đã bán
-2. Đặt vé mới
-3. Đổi chỗ ngồi
-4. Hủy vé
-5. Báo cáo doanh thu
-6. Thoát chương trình
-========================================
-Chọn chức năng (1-6): 
-""")
+        === HỆ THỐNG QUẢN LÝ VÉ RIKKEI ESPORTS ===
+        1. Xem danh sách vé đã bán
+        2. Đặt vé mới
+        3. Đổi chỗ ngồi
+        4. Hủy vé
+        5. Báo cáo doanh thu
+        6. Thoát chương trình
+        ========================================
+        Chọn chức năng (1-6): 
+        """)
         match choice:
             case "1":
                 display_tickets(ticket_db)
